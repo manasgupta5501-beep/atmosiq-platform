@@ -1,0 +1,87 @@
+# ==============================================================================
+# ATMOSIQ — Root .gitignore
+# ==============================================================================
+
+# --- Environment Variables & Secrets ---
+.env
+.env.*
+*.env
+!.env.example
+!.env*.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# --- Node.js / Next.js ---
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+dist/
+build/
+.turbo/
+.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# --- Python / Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# --- Local Databases & Runtime Data ---
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# --- Logs, Temp & Cache Files ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+.cache/
+
+# --- IDE / Editor Settings ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# --- OS Generated Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# --- Private / Raw Large Local Datasets ---
+ml/datasets/*.csv
+ml/datasets/*.parquet
+ml/datasets/*.nc
+!ml/datasets/.gitkeep

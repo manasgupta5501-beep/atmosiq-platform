@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-manrope: "Manrope", "Inter", system-ui, sans-serif;
+  --bg-ivory: #f5f0e7;
+  --bg-beige: #ede5d8;
+  --bg-sand: #e5dac9;
+  --accent-sand: #d6c5ac;
+  --accent-taupe: #b5a38a;
+  --accent-taupe-hover: #a38e73;
+  --muted-brown: #8c7863;
+  --dark-brown: #574838;
+  --text-charcoal: #302b25;
+  --text-warm-gray: #82786b;
+  --bg-cream: #faf7f0;
+  --border-beige: #ded4c5;
+  --border-btn: #cfc1ae;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  font-family: var(--font-inter), "Inter", "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #d6c5ac;
+  color: #302b25;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-taupe px-6 py-3 text-sm font-medium tracking-wide text-charcoal transition-all duration-200 hover:bg-taupe-hover focus:outline-none focus:ring-2 focus:ring-muted-brown/40 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border-btn bg-transparent px-6 py-3 text-sm font-medium tracking-wide text-dark-brown transition-all duration-200 hover:border-muted-brown hover:bg-beige/70 focus:outline-none focus:ring-2 focus:ring-muted-brown/30 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .editorial-card {
+    @apply rounded-editorial border border-border-beige bg-cream shadow-warm transition-all duration-300;
+  }
+
+  .editorial-card-hover {
+    @apply editorial-card hover:-translate-y-0.5 hover:border-sand-accent hover:shadow-warm-lg;
+  }
+
+  .section-eyebrow {
+    @apply font-alt text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-brown;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl font-medium tracking-tight text-dark-brown sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12];
+  }
+
+  .kpi-value {
+    @apply font-serif text-3xl font-medium tabular-nums tracking-tight text-charcoal sm:text-4xl;
+  }
+}
+
+/* Warm neutral scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ede5d8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7b8a3;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a38e73;
+}
+
+/* Leaflet map warm beige editorial tinting */
+.atmosiq-map-container .leaflet-tile-pane {
+  filter: sepia(26%) saturate(65%) brightness(99%) contrast(94%);
+}
+
+.atmosiq-map-container .leaflet-control-zoom a {
+  background-color: #faf7f0 !important;
+  color: #574838 !important;
+  border-color: #ded4c5 !important;
+}
+
+.atmosiq-map-container .leaflet-control-zoom a:hover {
+  background-color: #ede5d8 !important;
+}
+
+.atmosiq-map-container .leaflet-popup-content-wrapper {
+  background: #faf7f0 !important;
+  color: #302b25 !important;
+  border: 1px solid #ded4c5 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px -12px rgba(87, 72, 56, 0.22) !important;
+}
+
+.atmosiq-map-container .leaflet-popup-tip {
+  background: #faf7f0 !important;
+  border: 1px solid #ded4c5 !important;
+}
+
+.atmosiq-map-container .leaflet-control-attribution {
+  background: rgba(245, 240, 231, 0.85) !important;
+  color: #82786b !important;
+  font-size: 10px !important;
+}
+
+.atmosiq-map-container .leaflet-control-attribution a {
+  color: #574838 !important;
+}
